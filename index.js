@@ -28,7 +28,11 @@ const checkMatching=(passwordInput,passwordConfirmInput)=>{
 
 const isValidEmail = (email) => {
     const pattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    return pattern.test(email)
+    if(!pattern.test(email.value)){
+        createErrorMessage(email,`Enter vaild email`)
+        return false
+    }
+    return true
 };
 
 const removeMessage=(input)=>{
@@ -52,7 +56,7 @@ addListenear(submitBtn,'click',(e)=>{
        
     })
     vaild=vaild && checkMatching(passwordInput,passwordConfirmInput)
-    if(!isValidEmail(emailInput.value)){
+    if(!isValidEmail(emailInput)){
         vaild=false
         createErrorMessage(emailInput,'Enter vaild email')
     }
@@ -64,17 +68,16 @@ addListenear(submitBtn,'click',(e)=>{
 
 inputsForm.forEach((inputForm)=>{
     addListenear(inputForm,'input',()=>{
+        removeMessage(inputForm)
         if(inputForm.name=='email'){
-            if(emailInput.value.trim() && isValidEmail(emailInput.value)){
+            if(isValidEmail(emailInput)){
                 removeMessage(inputForm)
             }
         }
-        else if(inputForm.name=='confirmPassword'){
+        if(inputForm.name=='confirmPassword'){
             if(checkMatching(passwordInput,inputForm)){
                 removeMessage(inputForm)
             }
-        }else{
-            removeMessage(inputForm)
         }
     })
 })
